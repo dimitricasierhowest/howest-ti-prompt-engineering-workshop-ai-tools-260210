@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rummikub Spelregels - Een Meesterwerk</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Controls (Moved to top right or bottom right via CSS) -->
+    <div class="controls">
+        <button id="prevBtn" class="nav-btn" aria-label="Vorige slide">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+        </button>
+        <button id="nextBtn" class="nav-btn" aria-label="Volgende slide">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </button>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Slides -->
+    <div class="slides-wrapper" id="slidesWrapper">
+        
+        <!-- Slide 1: Intro -->
+        <section class="slide active" id="slide-1">
+            <div class="content-center">
+                <div class="tile-grid-logo">
+                    <div class="tile tile-red">R</div>
+                    <div class="tile tile-blue">U</div>
+                    <div class="tile tile-black">M</div>
+                    <div class="tile tile-orange">M</div>
+                    <div class="tile tile-red">I</div>
+                    <div class="tile tile-blue">K</div>
+                    <div class="tile tile-black">U</div>
+                    <div class="tile tile-orange">B</div>
+                </div>
+                <h1>De Originele Spelregels</h1>
+                <p class="lead">Strategie. Inzicht. Geluk.</p>
+                <button class="start-btn" onclick="nextSlide()">Start Uitleg</button>
+            </div>
+        </section>
+
+        <!-- Slide 2: Doel (Minimalist Redesign) -->
+        <section class="slide" id="slide-2">
+            <div class="content-center">
+                <h2>Het Doel</h2>
+                <div class="goal-card">
+                    <span class="goal-highlight">LEEG = WINST</span>
+                    <p>De speler die als eerste al zijn stenen op tafel heeft gelegd, wint de ronde.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Materiaal -->
+        <section class="slide" id="slide-3">
+            <div class="content-split">
+                <div class="text-content">
+                    <h2>Het Materiaal</h2>
+                    <p>Het spel bestaat uit 106 stenen met vier verschillende kleuren: <strong>Rood</strong>, <strong>Blauw</strong>, <strong>Zwart</strong>, en <strong>Oranje</strong>.</p>
+                    <p>De nummers lopen van 1 tot en met 13. Elk getal komt twee keer voor per kleur.</p>
+                </div>
+                <div class="visual-content">
+                    <div class="tile-group">
+                        <div class="tile tile-red">1</div>
+                        <div class="tile tile-blue">7</div>
+                        <div class="tile tile-black">13</div>
+                        <div class="tile tile-orange">4</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Voorbereiding -->
+        <section class="slide" id="slide-4">
+            <div class="content-center">
+                <h2>Voorbereiding</h2>
+                <p>Alle stenen gaan gedekt op tafel. Iedere speler pakt <strong>14 stenen</strong> en zet deze op zijn plankje.</p>
+                <div class="tile-group">
+                    <div class="tile tile-black" style="background: #eee; border:none; color:transparent;">?</div>
+                    <div class="tile tile-black" style="background: #eee; border:none; color:transparent;">?</div>
+                    <div class="tile tile-black" style="background: #eee; border:none; color:transparent;">?</div>
+                    <div class="tile tile-black" style="background: #eee; border:none; color:transparent;">?</div>
+                    <span>... (14x)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Het Begin -->
+        <section class="slide" id="slide-5">
+            <div class="content-split">
+                <div class="text-content">
+                    <h2>De Eerste Zet</h2>
+                    <p>Je eerste zet ("uitkomen") moet minstens <strong>30 punten</strong> waard zijn. Dit moet volledig uit je eigen hand komen.</p>
+                </div>
+                <div class="visual-content">
+                    <div class="tile-group">
+                        <div class="tile tile-blue">10</div>
+                        <div class="tile tile-blue">11</div>
+                        <div class="tile tile-blue">12</div>
+                    </div>
+                    <p style="text-align:center; margin-top:1rem;"><strong>33 Punten</strong> (Geldig)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: De Joker (Redesigned) -->
+        <section class="slide" id="slide-7">
+            <div class="content-center">
+                <h2>De Joker</h2>
+                <div class="joker-showcase">
+                    <!-- Iconic Joker Representation -->
+                    <div class="tile tile-joker">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                </div>
+                <ul class="joker-rules">
+                    <li>
+                        <strong>Alles</strong>
+                        Vervangt elke steen.
+                    </li>
+                    <li>
+                        <strong>Verplicht</strong>
+                        Gepakte joker moet direct gespeeld worden.
+                    </li>
+                    <li>
+                        <strong>Straf</strong>
+                        30 Strafpunten bij eindwinst van ander.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 9: Puntentelling (Redesigned) -->
+        <section class="slide" id="slide-9">
+            <div class="content-center">
+                <h2>Puntentelling</h2>
+                <div class="scoring-grid">
+                    <div class="score-panel winner">
+                        <h3>DE WINNAAR</h3>
+                        <div class="score-calc">+ TOTAAL</div>
+                        <p>Krijgt de som van alle punten van de verliezers.</p>
+                    </div>
+                    <div class="score-panel loser">
+                        <h3>VERLIEZERS</h3>
+                        <div class="score-calc">- EIGEN</div>
+                        <p>Tellen de waarde van hun eigen stenen als strafpunten.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Outro -->
+        <section class="slide" id="slide-10">
+            <div class="content-center">
+                <h1>Veel Plezier</h1>
+                <p>Klaar om te spelen?</p>
+                <button class="start-btn" onclick="location.reload()">Opnieuw</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
