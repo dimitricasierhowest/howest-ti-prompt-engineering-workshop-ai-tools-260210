@@ -1,0 +1,246 @@
+:root {
+    --primary-color: #4a90e2; /* Modern Blue */
+    --secondary-color: #f5f7fa; /* Light Gray Background */
+    --accent-color: #e74c3c; /* Red for errors/accent */
+    --success-color: #2ecc71; /* Green for success */
+    --text-color: #2c3e50; /* Dark Blue-Gray Text */
+    --border-radius: 12px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: #7f8c8d;
+    margin-top: 0;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+}
+
+.select-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+select {
+    padding: 0.5rem;
+    border: 1px solid #bdc3c7;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: white;
+    min-width: 150px;
+}
+
+/* Toggle Switch Style for Tense */
+.toggle-container {
+    display: flex;
+    background: #e0e0e0;
+    border-radius: 20px;
+    padding: 2px;
+    position: relative;
+    user-select: none; 
+}
+
+.toggle-container input {
+    display: none;
+}
+
+.toggle-container label {
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 20px;
+    color: #7f8c8d;
+    transition: all 0.3s ease;
+    margin-bottom: 0; /* Override label margin */
+    font-weight: normal;
+}
+
+.toggle-container input:checked + label {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.exercise-area {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.conjugation-row {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ecf0f1;
+}
+
+.person-label {
+    width: 80px;
+    font-weight: bold;
+    text-align: right;
+    margin-right: 1rem;
+    color: #7f8c8d;
+}
+
+.input-wrapper {
+    flex-grow: 1;
+    position: relative;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #bdc3c7;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    box-sizing: border-box; /* Important for width: 100% */
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+input.correct {
+    border-color: var(--success-color);
+    background-color: #f0fff4;
+}
+
+input.incorrect {
+    border-color: var(--accent-color);
+    background-color: #fff5f5;
+}
+
+.feedback-text {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    color: var(--success-color); /* Default to success color */
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.input-wrapper.show-feedback .feedback-text {
+    opacity: 1;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+button {
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 6px rgba(74, 144, 226, 0.3);
+}
+
+.primary-btn:hover {
+    background-color: #357abd;
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.secondary-btn:hover {
+    background-color: #f0f7ff;
+}
+
+.result-message {
+    height: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+footer {
+    margin-top: 2rem;
+    color: #95a5a6;
+    font-size: 0.9rem;
+}
+
+/* Specific Subjunctive Styling cue */
+body.subjunctive-mode .container {
+    border-top: 5px solid #9b59b6; /* Purple for subjunctive */
+}
+
+body.subjunctive-mode .toggle-container input:checked + label[for="subjonctif"] {
+    background-color: #9b59b6;
+}
+
+body.subjunctive-mode .primary-btn {
+    background-color: #9b59b6;
+    box-shadow: 0 4px 6px rgba(155, 89, 182, 0.3);
+}
+
+body.subjunctive-mode input[type="text"]:focus {
+    border-color: #9b59b6;
+}

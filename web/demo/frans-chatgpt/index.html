@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Franse werkwoorden oefenen</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --muted:#8fa0c6;
+      --text:#eef2ff;
+      --good:#2bd576;
+      --warn:#f6c44f;
+      --bad:#ff5b6e;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --focus: 0 0 0 4px rgba(120,160,255,.25);
+      font-synthesis-weight: none;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 15% 10%, rgba(120,160,255,.18), transparent 60%),
+                  radial-gradient(900px 600px at 90% 30%, rgba(43,213,118,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      padding: 18px;
+    }
+
+    header{
+      max-width: 980px;
+      margin: 0 auto 14px;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    h1{font-size: 1.2rem; margin:0; letter-spacing:.2px}
+    .sub{margin:.25rem 0 0; color:var(--muted); font-size:.95rem; line-height:1.35}
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .controls{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .row{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    label{
+      font-size:.9rem;
+      color:var(--muted);
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    select, button, input{
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(10, 14, 28, .6);
+      color: var(--text);
+      padding: 10px 12px;
+      outline: none;
+      transition: transform .03s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    select{min-width: 190px}
+
+    input{
+      width: 100%;
+      padding: 10px 12px;
+    }
+
+    input:focus, select:focus{
+      border-color: rgba(120,160,255,.55);
+      box-shadow: var(--focus);
+    }
+
+    button{
+      cursor:pointer;
+      background: rgba(120,160,255,.18);
+      border-color: rgba(120,160,255,.35);
+    }
+    button:hover{transform: translateY(-1px)}
+    button:active{transform: translateY(0px)}
+
+    .secondary{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.14);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .headrow{
+      display:none;
+      color: var(--muted);
+      font-size:.85rem;
+    }
+
+    .item{
+      display:grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      align-items:center;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.15);
+    }
+
+    .pron{
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+
+    .cell{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .meta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      font-size:.9rem;
+    }
+
+    .feedback{
+      min-height: 18px;
+      color: var(--muted);
+      font-size:.88rem;
+      line-height:1.25;
+    }
+
+    .ok{color: var(--good)}
+    .warn{color: var(--warn)}
+    .bad{color: var(--bad)}
+
+    .pill{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .stats{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+    }
+
+    .hint{
+      margin-top:10px;
+      color: var(--muted);
+      font-size:.92rem;
+      line-height:1.35;
+    }
+
+    .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:.9em}
+
+    @media (min-width: 760px){
+      .controls{grid-template-columns: 1.1fr .9fr}
+      .grid{gap: 12px}
+      .item{grid-template-columns: 120px 1fr}
+      .headrow{display:grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 0 10px 4px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Franse werkwoorden oefenen</h1>
+      <p class="sub">Kies een werkwoord en tijd, vul de vormen in en krijg directe feedback. (Bron: werkwoorden uit je foto.)</p>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="pill" id="pillVerb">Werkwoord: —</span>
+      <span class="pill" id="pillTense">Tijd: —</span>
+      <span class="pill" id="pillScore">Score: —</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card controls" aria-label="Instellingen">
+      <div class="row">
+        <label>
+          Werkwoord
+          <select id="verbSelect" aria-label="Werkwoord"></select>
+        </label>
+
+        <label>
+          Tijd
+          <select id="tenseSelect" aria-label="Tijd">
+            <option value="present_indicatif">Présent (indicatif)</option>
+            <option value="present_subjonctif">Présent (subjonctif)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row" style="justify-content:flex-end">
+        <button id="btnCheck">Controleer</button>
+        <button id="btnShow" class="secondary">Toon antwoorden</button>
+        <button id="btnNext" class="secondary">Volgende (random)</button>
+        <button id="btnReset" class="secondary">Leegmaken</button>
+      </div>
+
+      <p class="hint">
+        Tip: je kunt <span class="kbd">Enter</span> gebruiken om naar het volgende veld te gaan. Accenten tellen mee, maar je krijgt een waarschuwing als alleen accenten ontbreken.
+      </p>
+    </section>
+
+    <section class="card" aria-label="Oefening">
+      <div class="headrow">
+        <div>Persoon</div>
+        <div>Vorm</div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * 1) Werkwoorden uit de afbeelding (infinitief), gevalideerd/ genormaliseerd.
+     *    Herkend: être, avoir, aller, valoir, vouloir, pleuvoir, faire, pouvoir, savoir, falloir
+     */
+
+    const PERSONS = [
+      { key: 'je',   label: 'je' },
+      { key: 'tu',   label: 'tu' },
+      { key: 'il',   label: 'il/elle/on' },
+      { key: 'nous', label: 'nous' },
+      { key: 'vous', label: 'vous' },
+      { key: 'ils',  label: 'ils/elles' },
+    ];
+
+    // Conjugaties: présent indicatif + présent subjonctif.
+    // Voor onpersoonlijke werkwoorden (pleuvoir, falloir) vullen we alleen de 3e pers. ev. (il/elle/on).
+    const CONJ = {
+      etre: {
+        label: 'être',
+        present_indicatif: { je: 'suis', tu: 'es', il: 'est', nous: 'sommes', vous: 'êtes', ils: 'sont' },
+        present_subjonctif: { je: 'sois', tu: 'sois', il: 'soit', nous: 'soyons', vous: 'soyez', ils: 'soient' },
+      },
+      avoir: {
+        label: 'avoir',
+        present_indicatif: { je: 'ai', tu: 'as', il: 'a', nous: 'avons', vous: 'avez', ils: 'ont' },
+        present_subjonctif: { je: 'aie', tu: 'aies', il: 'ait', nous: 'ayons', vous: 'ayez', ils: 'aient' },
+      },
+      aller: {
+        label: 'aller',
+        present_indicatif: { je: 'vais', tu: 'vas', il: 'va', nous: 'allons', vous: 'allez', ils: 'vont' },
+        present_subjonctif: { je: 'aille', tu: 'ailles', il: 'aille', nous: 'allions', vous: 'alliez', ils: 'aillent' },
+      },
+      valoir: {
+        label: 'valoir',
+        present_indicatif: { je: 'vaux', tu: 'vaux', il: 'vaut', nous: 'valons', vous: 'valez', ils: 'valent' },
+        present_subjonctif: { je: 'vaille', tu: 'vailles', il: 'vaille', nous: 'valions', vous: 'valiez', ils: 'vaillent' },
+      },
+      vouloir: {
+        label: 'vouloir',
+        present_indicatif: { je: 'veux', tu: 'veux', il: 'veut', nous: 'voulons', vous: 'voulez', ils: 'veulent' },
+        present_subjonctif: { je: 'veuille', tu: 'veuilles', il: 'veuille', nous: 'voulions', vous: 'vouliez', ils: 'veuillent' },
+      },
+      pleuvoir: {
+        label: 'pleuvoir',
+        present_indicatif: { je: '—', tu: '—', il: 'pleut', nous: '—', vous: '—', ils: '—' },
+        present_subjonctif: { je: '—', tu: '—', il: 'pleuve', nous: '—', vous: '—', ils: '—' },
+        impersonal: true,
+      },
+      faire: {
+        label: 'faire',
+        present_indicatif: { je: 'fais', tu: 'fais', il: 'fait', nous: 'faisons', vous: 'faites', ils: 'font' },
+        present_subjonctif: { je: 'fasse', tu: 'fasses', il: 'fasse', nous: 'fassions', vous: 'fassiez', ils: 'fassent' },
+      },
+      pouvoir: {
+        label: 'pouvoir',
+        present_indicatif: { je: 'peux', tu: 'peux', il: 'peut', nous: 'pouvons', vous: 'pouvez', ils: 'peuvent' },
+        present_subjonctif: { je: 'puisse', tu: 'puisses', il: 'puisse', nous: 'puissions', vous: 'puissiez', ils: 'puissent' },
+      },
+      savoir: {
+        label: 'savoir',
+        present_indicatif: { je: 'sais', tu: 'sais', il: 'sait', nous: 'savons', vous: 'savez', ils: 'savent' },
+        present_subjonctif: { je: 'sache', tu: 'saches', il: 'sache', nous: 'sachions', vous: 'sachiez', ils: 'sachent' },
+      },
+      falloir: {
+        label: 'falloir',
+        present_indicatif: { je: '—', tu: '—', il: 'faut', nous: '—', vous: '—', ils: '—' },
+        present_subjonctif: { je: '—', tu: '—', il: 'faille', nous: '—', vous: '—', ils: '—' },
+        impersonal: true,
+      },
+    };
+
+    // Genormaliseerde werkwoordenlijst (duplicaten eruit).
+    const VERB_KEYS = Object.keys(CONJ);
+
+    // ---- Helpers ----
+
+    const $ = (sel) => document.querySelector(sel);
+
+    function norm(s){
+      return (s ?? '')
+        .trim()
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    }
+
+    function stripDiacritics(s){
+      return norm(s)
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '');
+    }
+
+    function isDisabledAnswer(ans){
+      return ans === '—' || ans === '' || ans == null;
+    }
+
+    // ---- UI build ----
+
+    const verbSelect = $('#verbSelect');
+    const tenseSelect = $('#tenseSelect');
+    const grid = $('#grid');
+
+    const pillVerb = $('#pillVerb');
+    const pillTense = $('#pillTense');
+    const pillScore = $('#pillScore');
+
+    function populateVerbSelect(){
+      verbSelect.innerHTML = '';
+      for (const key of VERB_KEYS){
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = CONJ[key].label;
+        verbSelect.appendChild(opt);
+      }
+    }
+
+    function tenseLabel(val){
+      return val === 'present_subjonctif' ? 'Présent (subjonctif)' : 'Présent (indicatif)';
+    }
+
+    function buildGrid(){
+      grid.innerHTML = '';
+      const vKey = verbSelect.value;
+      const tKey = tenseSelect.value;
+      const data = CONJ[vKey][tKey];
+
+      pillVerb.textContent = `Werkwoord: ${CONJ[vKey].label}`;
+      pillTense.textContent = `Tijd: ${tenseLabel(tKey)}`;
+
+      PERSONS.forEach((p, idx) => {
+        const expected = data[p.key];
+        const disabled = isDisabledAnswer(expected);
+
+        const item = document.createElement('div');
+        item.className = 'item';
+
+        const pron = document.createElement('div');
+        pron.className = 'pron';
+        pron.textContent = p.label;
+
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.inputMode = 'text';
+        input.placeholder = disabled ? 'n.v.t.' : 'typ hier…';
+        input.disabled = disabled;
+        input.dataset.person = p.key;
+        input.dataset.index = String(idx);
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+
+        const fb = document.createElement('div');
+        fb.className = 'feedback';
+        fb.id = `fb-${p.key}`;
+        fb.textContent = disabled ? 'Dit werkwoord wordt meestal alleen met “il” gebruikt.' : '—';
+
+        meta.appendChild(fb);
+        cell.appendChild(input);
+        cell.appendChild(meta);
+
+        item.appendChild(pron);
+        item.appendChild(cell);
+        grid.appendChild(item);
+
+        // Directe feedback bij typen/verlaten
+        input.addEventListener('input', () => {
+          // alleen "live" evalueren als gebruiker iets heeft getypt
+          if (norm(input.value) === '') {
+            setFeedback(p.key, '—', '');
+            input.style.borderColor = 'rgba(255,255,255,.14)';
+            return;
+          }
+          evaluateField(input, false);
+          updateScorePill();
+        });
+
+        input.addEventListener('blur', () => {
+          if (!disabled) evaluateField(input, true);
+          updateScorePill();
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter'){
+            e.preventDefault();
+            focusNextEnabled(idx);
+          }
+        });
+      });
+
+      updateScorePill(true);
+    }
+
+    function focusNextEnabled(currentIdx){
+      const inputs = [...grid.querySelectorAll('input')];
+      for (let i = currentIdx + 1; i < inputs.length; i++){
+        if (!inputs[i].disabled){
+          inputs[i].focus();
+          return;
+        }
+      }
+      // wrap-around
+      for (let i = 0; i < inputs.length; i++){
+        if (!inputs[i].disabled){
+          inputs[i].focus();
+          return;
+        }
+      }
+    }
+
+    function setFeedback(personKey, text, cls){
+      const el = $(`#fb-${personKey}`);
+      el.className = `feedback ${cls || ''}`;
+      el.textContent = text;
+    }
+
+    function expectedFor(personKey){
+      const vKey = verbSelect.value;
+      const tKey = tenseSelect.value;
+      return CONJ[vKey][tKey][personKey];
+    }
+
+    function evaluateField(inputEl, showAnswerOnWrong){
+      const personKey = inputEl.dataset.person;
+      const expected = expectedFor(personKey);
+      if (isDisabledAnswer(expected)) return { state: 'na' };
+
+      const user = norm(inputEl.value);
+      const exp = norm(expected);
+
+      if (user === exp){
+        inputEl.style.borderColor = 'rgba(43,213,118,.55)';
+        setFeedback(personKey, 'Correct ✓', 'ok');
+        return { state: 'ok' };
+      }
+
+      // Bijna goed: alleen accenten/hoofdletters/spaties
+      if (stripDiacritics(user) === stripDiacritics(exp)){
+        inputEl.style.borderColor = 'rgba(246,196,79,.65)';
+        setFeedback(personKey, `Bijna: let op accenten/tekens → ${expected}`, 'warn');
+        return { state: 'warn' };
+      }
+
+      inputEl.style.borderColor = 'rgba(255,91,110,.65)';
+      if (showAnswerOnWrong){
+        setFeedback(personKey, `Niet juist → ${expected}`, 'bad');
+      } else {
+        setFeedback(personKey, 'Niet juist', 'bad');
+      }
+      return { state: 'bad' };
+    }
+
+    function checkAll(showAnswers=true){
+      const inputs = [...grid.querySelectorAll('input')];
+      inputs.forEach(inp => {
+        if (!inp.disabled) evaluateField(inp, showAnswers);
+      });
+      updateScorePill();
+    }
+
+    function showAllAnswers(){
+      const inputs = [...grid.querySelectorAll('input')];
+      inputs.forEach(inp => {
+        const personKey = inp.dataset.person;
+        const expected = expectedFor(personKey);
+        if (isDisabledAnswer(expected)) return;
+        inp.value = expected;
+        evaluateField(inp, true);
+      });
+      updateScorePill();
+    }
+
+    function resetInputs(){
+      const inputs = [...grid.querySelectorAll('input')];
+      inputs.forEach(inp => {
+        inp.value = '';
+        inp.style.borderColor = 'rgba(255,255,255,.14)';
+        const personKey = inp.dataset.person;
+        const exp = expectedFor(personKey);
+        if (isDisabledAnswer(exp)){
+          setFeedback(personKey, 'Dit werkwoord wordt meestal alleen met “il” gebruikt.', '');
+        } else {
+          setFeedback(personKey, '—', '');
+        }
+      });
+      updateScorePill(true);
+    }
+
+    function computeScore(){
+      const inputs = [...grid.querySelectorAll('input')].filter(i => !i.disabled);
+      let correct = 0;
+      let filled = 0;
+      for (const inp of inputs){
+        const personKey = inp.dataset.person;
+        const expected = expectedFor(personKey);
+        const user = norm(inp.value);
+        if (user === '') continue;
+        filled++;
+        if (user === norm(expected)) correct++;
+      }
+      return { correct, filled, total: inputs.length };
+    }
+
+    function updateScorePill(isFresh=false){
+      const s = computeScore();
+      if (isFresh){
+        pillScore.textContent = `Score: 0/${s.total}`;
+        return;
+      }
+      pillScore.textContent = `Score: ${s.correct}/${s.total} (ingevuld: ${s.filled})`;
+    }
+
+    function pickRandomVerbDifferentFrom(current){
+      if (VERB_KEYS.length < 2) return current;
+      let next = current;
+      while (next === current){
+        next = VERB_KEYS[Math.floor(Math.random() * VERB_KEYS.length)];
+      }
+      return next;
+    }
+
+    // ---- Wire up ----
+
+    populateVerbSelect();
+
+    // Start met een werkwoord dat vaak geoefend wordt
+    verbSelect.value = 'etre';
+
+    verbSelect.addEventListener('change', () => {
+      buildGrid();
+    });
+
+    tenseSelect.addEventListener('change', () => {
+      buildGrid();
+    });
+
+    $('#btnCheck').addEventListener('click', () => checkAll(true));
+    $('#btnShow').addEventListener('click', () => showAllAnswers());
+    $('#btnReset').addEventListener('click', () => resetInputs());
+    $('#btnNext').addEventListener('click', () => {
+      verbSelect.value = pickRandomVerbDifferentFrom(verbSelect.value);
+      buildGrid();
+      // focus eerste enabled input
+      const first = [...grid.querySelectorAll('input')].find(i => !i.disabled);
+      first?.focus();
+    });
+
+    // Init
+    buildGrid();
+  </script>
+</body>
+</html>

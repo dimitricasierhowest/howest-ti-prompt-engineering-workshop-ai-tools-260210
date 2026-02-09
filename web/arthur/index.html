@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lancelot & Guinevere - Middeleeuwse Passie</title>
+    <style>
+        /* ARCANE INSPIRED DESIGN TOKENS */
+        :root {
+            --bg-dark: #05050a;
+            --bg-accent: #0a0a1a;
+            --hextech-blue: #00f2ff;
+            --hextech-purple: #9d50bb;
+            --gold: #bf953f;
+            --gold-bright: #fcf6ba;
+            --text-main: #e0e0e0;
+            --font-header: 'Georgia', serif;
+            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow: hidden; /* Prevent scrolling, use JS navigation */
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* BACKGROUND ANIMATION */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(157, 80, 187, 0.05) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* SLIDE SYSTEM */
+        .presentation-container {
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.98);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        section.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2 {
+            font-family: var(--font-header);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            color: var(--gold-bright);
+            text-shadow: 0 0 20px rgba(191, 149, 63, 0.4);
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; border-bottom: 2px solid var(--hextech-blue); display: inline-block; padding-bottom: 10px; margin-bottom: 2rem;}
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 800px;
+            color: #b0b0c0;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            color: var(--hextech-blue);
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+
+        /* LISTS */
+        ul {
+            list-style: none;
+            text-align: left;
+            max-width: 700px;
+        }
+
+        li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        /* CONTENT GRID */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            text-align: left;
+        }
+
+        /* IMAGE PLACEHOLDER */
+        .image-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(45deg, #0a0a1a, #1a1a3a);
+            border: 1px solid var(--hextech-blue);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
+            border-radius: 4px;
+        }
+
+        .image-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(transparent, rgba(0, 242, 255, 0.05), transparent);
+            transform: rotate(45deg);
+            animation: sweep 6s infinite linear;
+        }
+
+        @keyframes sweep {
+            0% { transform: rotate(45deg) translateY(-100%); }
+            100% { transform: rotate(45deg) translateY(100%); }
+        }
+
+        .image-caption {
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            color: var(--gold);
+            text-align: center;
+        }
+
+        /* UI ELEMENTS */
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        button {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        button:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--hextech-purple), var(--hextech-blue));
+            width: 10%;
+            transition: 0.5s;
+            box-shadow: 0 0 10px var(--hextech-blue);
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 2rem;
+            font-family: var(--font-header);
+            color: var(--hextech-blue);
+            font-size: 1.2rem;
+        }
+
+        /* SPECIFIC STYLES FOR SLIDE 1 */
+        #slide-1 h1 {
+            font-size: 5rem;
+            margin-bottom: 0.5rem;
+        }
+        #slide-1 .subtitle {
+            font-size: 1.5rem;
+            color: var(--hextech-blue);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .image-box { height: 200px; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="slide-number" id="slideNum">1 / 10</div>
+
+    <div class="presentation-container">
+        
+        <!-- SLIDE 1: TITEL -->
+        <section id="slide-1" class="active">
+            <div style="border: 2px solid var(--gold); padding: 3rem; position: relative;">
+                <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--bg-dark); padding: 0 15px; color: var(--gold);">◆</div>
+                <h1>Lancelot <span style="color: var(--text-main); font-size: 2rem; vertical-align: middle;">&</span> Guinevere</h1>
+                <div class="subtitle">Middeleeuwse Liefde & Verraad</div>
+                <div style="margin-top: 2rem; height: 1px; width: 100px; background: var(--gold); margin-left: auto; margin-right: auto;"></div>
+                <p style="margin-top: 2rem;">Een verhaal over plicht, passie en de ondergang van een koninkrijk.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: CONTEXT -->
+        <section id="slide-2">
+            <div class="content-grid">
+                <div>
+                    <h2>De Wereld van Arthur</h2>
+                    <p>De <span class="highlight">Arthurromans</span> ontstonden in de 12e eeuw als vorm van entertainment voor de adel.</p>
+                    <p>Het waren geen geschiedenisboeken, maar verhalen vol magie, ridders en morele dilemma's.</p>
+                    <ul>
+                        <li>Setting: Camelot, een utopische samenleving.</li>
+                        <li>Thema's: Rechtvaardigheid, dapperheid en etiquette.</li>
+                        <li>De Ronde Tafel: Symbool voor gelijkheid tussen ridders.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="image-box">
+                        <img src="images/camelot.png" alt="Camelot in de mist" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <p class="image-caption">Camelot: Het hart van de ridderwereld.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: LANCELOT -->
+        <section id="slide-3">
+            <div class="content-grid">
+                <div>
+                    <div class="image-box" style="border-color: var(--hextech-purple);">
+                        <img src="images/lancelot.png" alt="Lancelot, de eenzame ridder" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                </div>
+                <div>
+                    <h2>Wie is Lancelot?</h2>
+                    <p><span class="highlight">Lancelot du Lac</span> is de beste ridder van de Ronde Tafel. Opgevoed door de Lady of the Lake, belichaamt hij de perfecte krijger.</p>
+                    <ul>
+                        <li>Onoverwinnelijk in toernooien en strijd.</li>
+                        <li>De trouwste vriend van Koning Arthur.</li>
+                        <li>Zijn grootste kracht is ook zijn zwakte: zijn emoties.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: GUINEVERE -->
+        <section id="slide-4">
+            <div class="content-grid">
+                <div>
+                    <h2>Wie is Guinevere?</h2>
+                    <p><span class="highlight">Koningin Guinevere</span> is meer dan alleen de vrouw van Arthur. Ze is de spil waar de hoofse cultuur om draait.</p>
+                    <ul>
+                        <li>Dochter van koning Leodegrance.</li>
+                        <li>Symbool van schoonheid en autoriteit in Camelot.</li>
+                        <li>Haar rol is complex: ze moet balanceren tussen haar eigen verlangens en haar plicht als koningin.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="image-box" style="border-color: var(--gold);">
+                        <img src="images/guinevere.png" alt="Koningin Guinevere" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: HOOFSE LIEFDE -->
+        <section id="slide-5">
+            <h2>Hoofse Liefde (Fin'amor)</h2>
+            <p>Een uniek middeleeuws concept: de ridder stelt zich volledig dienstbaar op aan een (vaak onbereikbare) dame.</p>
+            <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+                <div style="flex: 1; background: rgba(255,255,255,0.05); padding: 2rem; border-left: 4px solid var(--hextech-blue);">
+                    <h3 style="color: var(--hextech-blue); margin-bottom: 1rem;">De Regels</h3>
+                    <p style="font-size: 1rem;">De liefde moet geheim zijn. De ridder voert heldendaden uit om de gunst van de dame te verdienen. Het is een spirituele en emotionele groei.</p>
+                </div>
+                <div style="flex: 1; background: rgba(255,255,255,0.05); padding: 2rem; border-left: 4px solid var(--hextech-purple);">
+                    <h3 style="color: var(--hextech-purple); margin-bottom: 1rem;">De Paradox</h3>
+                    <p style="font-size: 1rem;">Lancelot dient zijn koning (Arthur) én zijn geliefde (Guinevere). Wanneer deze plichten botsen, ontstaat de tragedie.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: CONFLICT -->
+        <section id="slide-6">
+            <div class="content-grid">
+                <div>
+                    <div class="image-box" style="border-color: #ff4d4d;">
+                        <img src="images/burning_castle.png" alt="Brandend kasteel" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                </div>
+                <div>
+                    <h2>Het Conflict</h2>
+                    <p>Wanneer hun affaire aan het licht komt door toedoen van de jaloerse <span class="highlight">Mordred</span>, stort de wereld van de Ronde Tafel in.</p>
+                    <ul>
+                        <li><span style="color: #ff4d4d;">Verraad:</span> Arthur is gedwongen Guinevere te veroordelen.</li>
+                        <li><span style="color: #ff4d4d;">Burgeroorlog:</span> Ridders kiezen kamp tussen Arthur en Lancelot.</li>
+                        <li><span style="color: #ff4d4d;">Einde van een tijdperk:</span> Camelot valt; de droom van rechtvaardigheid sterft.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: KUNSTVORM -->
+        <section id="slide-7">
+            <h2>Miniatuurkunst</h2>
+            <p>Hoe weten we hoe men dit destijds zag? Door <span class="highlight">geillumineerde handschriften</span>.</p>
+            <div class="content-grid" style="margin-top: 2rem;">
+                <p>Monniken en kunstenaars versierden handgeschreven boeken met bladgoud en kostbare pigmenten. Deze "miniaturen" (van het Latijnse 'minium', een rode verf) vertellen het verhaal visueel.</p>
+                <div style="border: 1px solid var(--gold); padding: 1rem; background: #111;">
+                    <p style="font-size: 0.9rem; color: var(--gold);">Wist je dat?</p>
+                    <p style="font-size: 0.8rem;">Bladgoud werd zo dun geslagen dat het licht letterlijk uit de pagina leek te komen. Dit gaf de boeken een goddelijke uitstraling.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: BEELDANALYSE -->
+        <section id="slide-8">
+            <h2>Beeldanalyse</h2>
+            <div class="content-grid">
+                <div>
+                    <div class="image-box">
+                        <img src="images/miniature.png" alt="Middeleeuwse miniatuur detail" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                </div>
+                <ul style="margin-top: 0;">
+                    <li><span class="highlight">Kleur:</span> Blauw (duur pigment: Lapis Lazuli) stond voor trouw en goddelijkheid.</li>
+                    <li><span class="highlight">Compositie:</span> Belangrijke figuren werden vaak groter getekend (hiërarchisch perspectief).</li>
+                    <li><span class="highlight">Detail:</span> Let op de symboliek; een hondje voor trouw, een tuin voor besloten liefde.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: WAAROM BELANGRIJK? -->
+        <section id="slide-9">
+            <div style="max-width: 900px;">
+                <h2>Nalatenschap</h2>
+                <p>Waarom bestuderen we dit nog steeds? Omdat het de basis legde voor onze moderne cultuur.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 3rem;">
+                    <div style="padding: 1rem; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="color: var(--gold);">Literatuur</h4>
+                        <p style="font-size: 0.9rem;">De 'love triangle' is een archetype geworden in duizenden romans en films.</p>
+                    </div>
+                    <div style="padding: 1rem; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="color: var(--gold);">Fantasy</h4>
+                        <p style="font-size: 0.9rem;">Zonder Arthur geen Lord of the Rings, Game of Thrones of Elden Ring.</p>
+                    </div>
+                    <div style="padding: 1rem; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="color: var(--gold);">Ethiek</h4>
+                        <p style="font-size: 0.9rem;">De discussie over loyaliteit versus persoonlijke verlangens is tijdloos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: SAMENVATTING -->
+        <section id="slide-10">
+            <h2>Samenvatting</h2>
+            <div style="background: rgba(10,10,26,0.8); padding: 3rem; border: 1px solid var(--hextech-blue); box-shadow: 0 0 50px rgba(0,242,255,0.1);">
+                <ul>
+                    <li><span class="highlight">Lancelot & Guinevere:</span> Het ultieme symbool van de verboden hoofse liefde.</li>
+                    <li><span class="highlight">Conflict:</span> De botsing tussen persoonlijke passie en publieke plicht leidt tot Camelots val.</li>
+                    <li><span class="highlight">Miniatuurkunst:</span> Kostbare visuele bronnen die de middeleeuwse idealen tot leven wekken.</li>
+                    <li><span class="highlight">Impact:</span> Een verhaal dat na 800 jaar nog steeds onze kijk op liefde en eer beïnvloedt.</li>
+                </ul>
+                <p style="margin-top: 3rem; color: var(--gold); font-weight: bold; letter-spacing: 2px;">BEDANKT VOOR DE AANDACHT</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn">Vorige</button>
+        <button id="nextBtn">Volgende</button>
+    </div>
+
+    <script>
+        // PRESENTATION LOGIC
+        const slides = document.querySelectorAll('section');
+        const progressBar = document.getElementById('progressBar');
+        const slideNum = document.getElementById('slideNum');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function updatePresentation() {
+            // Update slides visibility
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update progress bar
+            const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progressPercent + '%';
+
+            // Update slide counter
+            slideNum.innerText = `${currentSlide + 1} / ${totalSlides}`;
+
+            // Button states
+            prevBtn.style.opacity = currentSlide === 0 ? '0.3' : '1';
+            prevBtn.style.pointerEvents = currentSlide === 0 ? 'none' : 'auto';
+            nextBtn.innerText = currentSlide === totalSlides - 1 ? 'Einde' : 'Volgende';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updatePresentation();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updatePresentation();
+            }
+        }
+
+        // Event Listeners
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize
+        updatePresentation();
+
+        // Subtle parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const bg = document.querySelector('.bg-glow');
+            bg.style.background = `
+                radial-gradient(circle at ${20 + x * 10}% ${30 + y * 10}%, rgba(0, 242, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at ${80 - x * 10}% ${70 - y * 10}%, rgba(157, 80, 187, 0.08) 0%, transparent 40%)
+            `;
+        });
+    </script>
+</body>
+</html>

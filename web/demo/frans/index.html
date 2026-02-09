@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices de Conjugaison Française</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Conjugaison Française</h1>
+            <p>Pratiquez les verbes essentiels en Français.</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <div class="select-group">
+                    <label for="verb-select">Verbe:</label>
+                    <select id="verb-select">
+                        <!-- Options will be populated by JS -->
+                    </select>
+                </div>
+                
+                <div class="select-group">
+                    <label for="tense-select">Temps:</label>
+                    <div class="toggle-container">
+                        <input type="radio" id="present" name="tense" value="present" checked>
+                        <label for="present">Présent</label>
+                        <input type="radio" id="subjonctif" name="tense" value="subjonctif">
+                        <label for="subjonctif">Subjonctif</label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="exercise-area" class="exercise-area">
+                <!-- Input fields will be generated here -->
+            </div>
+
+            <div class="actions">
+                <button id="check-btn" class="primary-btn">Vérifier</button>
+                <button id="show-answer-btn" class="secondary-btn">Montrer la réponse</button>
+            </div>
+            
+            <div id="result-message" class="result-message"></div>
+        </main>
+
+        <footer>
+            <p>Bon courage !</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
