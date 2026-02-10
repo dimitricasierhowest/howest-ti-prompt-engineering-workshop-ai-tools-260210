@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratego: The Art of War</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-layer"></div>
+    <div class="vignette"></div>
+
+    <header class="main-header">
+        <div class="header-ornament left"></div>
+        <h1>The Art of War</h1>
+        <div class="header-ornament right"></div>
+        <p class="subtitle">A Stratego Field Guide</p>
+    </header>
+
+    <nav class="sticky-nav">
+        <ul>
+            <li><a href="#army">The Army</a></li>
+            <li><a href="#rules">Rules of War</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="army" class="section-army">
+            <div class="section-header">
+                <h2>The Grand Army</h2>
+                <p>Know your pieces. Master their strengths. Exploit their weaknesses.</p>
+                <div class="toggle-container">
+                    <span class="toggle-label">Rules</span>
+                    <label class="switch">
+                        <input type="checkbox" id="loreToggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label active">Lore</span>
+                </div>
+            </div>
+
+            <div class="army-grid">
+                <!-- Rank 10: Marshal -->
+                <div class="card" data-rank="10">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/marshal.png" alt="Marshal" class="card-image">
+                                <div class="rank-badge">10</div>
+                                <div class="card-content">
+                                    <h3>Marshal</h3>
+                                    <div class="stats">Qty: 1</div>
+                                    <p class="lore-text">The iron fist of the regime. Unmatched in open combat, feared by all save the cleverest of spies.</p>
+                                    <p class="rule-text hidden"><strong>Strongest Piece.</strong> Defeats all ranks (9-2). Can only be captured by the Spy (1) if attacked first, or a Bomb.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 9: General -->
+                <div class="card" data-rank="9">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/general.png" alt="General" class="card-image">
+                                <div class="rank-badge">9</div>
+                                <div class="card-content">
+                                    <h3>General</h3>
+                                    <div class="stats">Qty: 1</div>
+                                    <p class="lore-text">A master tactician who has seen a thousand battles. Loyal only to the Marshal.</p>
+                                    <p class="rule-text hidden"><strong>Second Strongest.</strong> Defeats ranks 8-1. Loses only to the Marshal (10) and Bombs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 8: Colonel -->
+                <div class="card" data-rank="8">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/colonel.png" alt="Colonel" class="card-image">
+                                <div class="rank-badge">8</div>
+                                <div class="card-content">
+                                    <h3>Colonel</h3>
+                                    <div class="stats">Qty: 2</div>
+                                    <p class="lore-text">Leaders of the vanguard. They break the enemy lines with ruthless efficiency.</p>
+                                    <p class="rule-text hidden"><strong>Frontline Commander.</strong> Defeats ranks 7-1. Vulnerable to General (9) and Marshal (10).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 7: Major -->
+                <div class="card" data-rank="7">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/major.png" alt="Major" class="card-image">
+                                <div class="rank-badge">7</div>
+                                <div class="card-content">
+                                    <h3>Major</h3>
+                                    <div class="stats">Qty: 3</div>
+                                    <p class="lore-text">Determined officers who enforce order. They form the backbone of the assault.</p>
+                                    <p class="rule-text hidden"><strong>Mid-Rank Officer.</strong> Defeats ranks 6-1. Useful for clearing Captains and Lieutenants.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 6: Captain -->
+                <div class="card" data-rank="6">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/captain.png" alt="Captain" class="card-image">
+                                <div class="rank-badge">6</div>
+                                <div class="card-content">
+                                    <h3>Captain</h3>
+                                    <div class="stats">Qty: 4</div>
+                                    <p class="lore-text">Seasoned fighters, often leading special operations squads into enemy territory.</p>
+                                    <p class="rule-text hidden"><strong>Reliable Fighter.</strong> Strong against lower ranks (5-1) and Miners.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 5: Lieutenant -->
+                <div class="card" data-rank="5">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/lieutenant.png" alt="Lieutenant" class="card-image">
+                                <div class="rank-badge">5</div>
+                                <div class="card-content">
+                                    <h3>Lieutenant</h3>
+                                    <div class="stats">Qty: 4</div>
+                                    <p class="lore-text">Fresh from the academy, eager to prove their worth on the battlefield.</p>
+                                    <p class="rule-text hidden"><strong>Standard Unit.</strong> Defeats Sergeant (4), Miner (3), Scout (2), and Spy (1).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 4: Sergeant -->
+                <div class="card" data-rank="4">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/sergeant.png" alt="Sergeant" class="card-image">
+                                <div class="rank-badge">4</div>
+                                <div class="card-content">
+                                    <h3>Sergeant</h3>
+                                    <div class="stats">Qty: 4</div>
+                                    <p class="lore-text">Grim veterans of trench warfare. They hold the line at all costs.</p>
+                                    <p class="rule-text hidden"><strong>Defender.</strong> Can defeat Miners (3), Scouts (2), and Spies (1). Often used to bluff.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 3: Miner -->
+                <div class="card" data-rank="3">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/miner.png" alt="Miner" class="card-image">
+                                <div class="rank-badge">3</div>
+                                <div class="card-content">
+                                    <h3>Miner</h3>
+                                    <div class="stats">Qty: 5</div>
+                                    <p class="lore-text">Demolition experts with steady hands. The only ones who can disarm the hex-bombs.</p>
+                                    <p class="rule-text hidden"><strong>Bomb Defuser.</strong> The ONLY piece that can defeat a Bomb. Weak in combat otherwise.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 2: Scout -->
+                <div class="card" data-rank="2">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/scout.png" alt="Scout" class="card-image">
+                                <div class="rank-badge">2</div>
+                                <div class="card-content">
+                                    <h3>Scout</h3>
+                                    <div class="stats">Qty: 8</div>
+                                    <p class="lore-text">Fleet-footed runners who traverse the battlefield in seconds, revealing enemy positions.</p>
+                                    <p class="rule-text hidden"><strong>Long Range.</strong> Moves any distance in a straight line. Weak combat stats.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank 1: Spy -->
+                <div class="card" data-rank="1">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/spy.png" alt="Spy" class="card-image">
+                                <div class="rank-badge">1</div>
+                                <div class="card-content">
+                                    <h3>Spy</h3>
+                                    <div class="stats">Qty: 1</div>
+                                    <p class="lore-text">A shadow in the night. An assassin trained specifically to take down the Marshal.</p>
+                                    <p class="rule-text hidden"><strong>Assassin.</strong> Defeats the Marshal (10) ONLY if the Spy attacks. Loses to everyone else.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bomb -->
+                <div class="card" data-rank="B">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/bomb.png" alt="Bomb" class="card-image">
+                                <div class="rank-badge">B</div>
+                                <div class="card-content">
+                                    <h3>Bomb</h3>
+                                    <div class="stats">Qty: 6</div>
+                                    <p class="lore-text">Volatile hex-tech traps. Touch them and face oblivion.</p>
+                                    <p class="rule-text hidden"><strong>Immovable Trap.</strong> Destroys any attacker except a Miner. Cannot move.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flag -->
+                <div class="card" data-rank="F">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-frame">
+                                <img src="assets/flag.png" alt="Flag" class="card-image">
+                                <div class="rank-badge">F</div>
+                                <div class="card-content">
+                                    <h3>The Flag</h3>
+                                    <div class="stats">Qty: 1</div>
+                                    <p class="lore-text">The symbol of our sovereignty. Protect it with your life.</p>
+                                    <p class="rule-text hidden"><strong>Objective.</strong> Capture the enemy flag to win. Cannot move.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="rules" class="section-rules">
+            <div class="parchment-container">
+                <h2>Rules of War</h2>
+                
+                <article class="rule-block">
+                    <div class="rule-icon">🏆</div>
+                    <div class="rule-content">
+                        <h3>Objective</h3>
+                        <p>The first player to <strong>capture the enemy Flag</strong> wins the game. Alternatively, if your opponent cannot move any pieces, you win by gridlock.</p>
+                    </div>
+                </article>
+
+                <article class="rule-block">
+                    <div class="rule-icon">🧩</div>
+                    <div class="rule-content">
+                        <h3>Setup</h3>
+                        <p>Place your 40 pieces secretly on the first four rows of your side. The two middle lakes are impassable terrain.</p>
+                    </div>
+                </article>
+
+                <article class="rule-block">
+                    <div class="rule-icon">♟️</div>
+                    <div class="rule-content">
+                        <h3>Movement</h3>
+                        <p>On your turn, move one piece one square (orthogonally). <strong>Scouts</strong> can move any distance in a straight line. <strong>Bombs</strong> and the <strong>Flag</strong> cannot move.</p>
+                    </div>
+                </article>
+
+                <article class="rule-block">
+                    <div class="rule-icon">⚔️</div>
+                    <div class="rule-content">
+                        <h3>Combat</h3>
+                        <p>When you move onto an enemy square, both pieces are revealed. The <strong>Higher Rank</strong> wins. If ranks are equal, both die.</p>
+                        <div class="combat-special">
+                            <p><strong>Exceptions:</strong></p>
+                            <ul>
+                                <li>Spy (1) kills Marshal (10) <em>if attacking</em>.</li>
+                                <li>Miner (3) defuses Bomb.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Forged in the Undercity. Inspired by Arcane.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
